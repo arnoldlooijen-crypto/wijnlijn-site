@@ -1,0 +1,33 @@
+{{> head}}
+<body data-page="zakelijk">
+
+{{> header}}
+
+<section class="page-head dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{eyebrow}}</span>
+      <h1>{{heading}}</h1>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+{{intro}}
+    </div>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container">
+    <img src="images/druiven-2.jpg" alt="Druiventros aan de wijnstok" class="page-photo">
+    <div class="stack">
+{{sections}}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band dark">
+  <div class="container">
+    <p>{{closing}}</p>
+    {{cta}}
+  </div>
+</section>
+
+{{> footer}}

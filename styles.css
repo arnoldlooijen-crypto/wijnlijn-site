@@ -94,8 +94,10 @@ nav.links a:hover, nav.links a.active{color:var(--gold); border-color:var(--gold
 .ring img{width:100%; height:100%; object-fit:cover; object-position:50% 30%;}
 
 .intro{padding:72px 0;}
+.intro-title{text-align:center; font-size:clamp(1.25rem,3.4vw,1.9rem); color:var(--navy); max-width:760px; margin:0 auto; text-wrap:balance;}
+.intro .ornament{margin-bottom:30px;}
 .intro .lead{max-width:700px; margin:0 auto 18px; text-align:center; font-size:1.2rem;}
-.intro .lead:first-child{font-size:1.4rem; font-style:italic; color:var(--navy);}
+.intro .lead:first-of-type{font-size:1.4rem; font-style:italic; color:var(--navy);}
 
 /* Knoppen */
 .btn{display:inline-block; font-family:var(--font-sans); font-weight:600; font-size:.92rem; letter-spacing:.02em; text-decoration:none; padding:14px 30px; border-radius:999px; border:1.5px solid transparent; cursor:pointer; transition:transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;}
@@ -124,13 +126,16 @@ section{padding:64px 0;}
 .overlap, .contact-wrap.overlap{margin-top:-80px; position:relative;}
 .photo-tone{filter:none;}
 
-.reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
-.reveal.in{opacity:1; transform:translateY(0);}
+.reveal{transition:opacity .45s ease, transform .45s ease;}
+.reveal.pending{opacity:0; transform:translateY(14px);}
+.reveal.pending.in{opacity:1; transform:none;}
 
 /* Kaarten */
 .card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:24px;}
 .card{background:var(--white); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:6px; padding:32px 28px;}
-.card h3{font-size:1.3rem; color:var(--navy); margin-bottom:12px;}
+.card h3, .card .card-title{font-size:1.3rem; color:var(--navy); margin-bottom:12px; text-transform:none; letter-spacing:normal;}
+.card p a:not(.btn), .card dd a, .card li a{color:var(--gold-ink);}
+.card p a:not(.btn):hover, .card dd a:hover{color:var(--navy);}
 .card p{font-size:1.08rem; margin:0 0 14px;}
 .card .fact{font-family:var(--font-sans); font-size:.85rem; color:var(--gold-ink); letter-spacing:.02em;}
 .card .closing{font-style:italic; color:var(--navy);}
@@ -139,7 +144,7 @@ section{padding:64px 0;}
 .card a.more{display:inline-block; margin-top:8px; font-family:var(--font-sans); font-weight:500; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-ink); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px;}
 .card a.more:hover{color:var(--navy);}
 .dark .card{background:var(--navy-soft); border-color:var(--line-dark); border-top-color:var(--gold);}
-.dark .card h3{color:var(--cream);}
+.dark .card h3, .dark .card .card-title{color:var(--cream);}
 .dark .card p{color:var(--cream-soft);}
 .dark .card a.more{color:var(--gold);}
 .dark .card a.more:hover{color:var(--cream);}
@@ -155,7 +160,8 @@ section{padding:64px 0;}
 /* Opleidingen */
 .course{background:var(--white); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:6px; padding:34px 32px; margin-bottom:26px;}
 .course-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:6px;}
-.course-head h3{font-size:1.4rem; color:var(--navy); margin:0;}
+.course-head h2{font-size:1.4rem; color:var(--navy); margin:0; text-transform:none; letter-spacing:normal;}
+.course-cta{margin:22px 0 0;}
 .course-head .price{font-family:var(--font-sans); font-weight:600; font-size:1.15rem; color:var(--gold-ink);}
 .course .subtitle{font-style:italic; color:var(--ink-soft); font-size:1.15rem; margin-bottom:14px;}
 .course p{margin:0 0 12px;}
@@ -203,4 +209,65 @@ footer .foot-contact a{color:var(--gold);}
 footer .foot-contact a:hover{color:var(--cream);}
 
 /* Leesbare regellengte voor gestapelde kaarten */
-#pv-sections, #zk-sections, #opl-courses{max-width:860px; margin-left:auto; margin-right:auto;}
+.stack{max-width:860px; margin-left:auto; margin-right:auto;}
+.stack > .card{margin-bottom:26px;}
+.card[id]{scroll-margin-top:90px;}
+
+/* Footer en contact: bedrijfsgegevens */
+footer .foot-legal{margin:0 0 10px; color:var(--cream-soft);}
+.contact-legal{text-align:center; margin:26px 0 0; font-family:var(--font-sans); font-size:.85rem; letter-spacing:.03em; color:var(--ink-soft);}
+
+/* Home: actueel aanbod */
+.actueel{background:var(--paper-deep); padding:30px 0; border-bottom:1px solid var(--line); text-align:center;}
+.actueel .eyebrow{margin-bottom:14px;}
+.actueel-items{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; max-width:960px; margin:0 auto;}
+.actueel-item{background:var(--white); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:6px; padding:18px 20px; display:flex; flex-direction:column; align-items:center; gap:4px;}
+.actueel-item strong{font-family:var(--font-sans); font-weight:600; font-size:1rem; color:var(--navy);}
+.actueel-item span{font-size:1.05rem; line-height:1.45;}
+.actueel-item a.more{margin-top:6px; font-family:var(--font-sans); font-weight:500; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-ink); text-decoration:none; border-bottom:1px solid currentColor;}
+.actueel-item a.more:hover{color:var(--navy);}
+
+/* Kaartonderdelen: tussenkoppen, lijsten, voorwaarden */
+.card h3.sub{font-size:1.02rem; font-family:var(--font-sans); font-weight:600; margin:26px 0 8px; color:var(--navy);}
+.checklist{list-style:none; padding:0; margin:0 0 14px; display:grid; gap:6px;}
+.checklist li{position:relative; padding-left:26px; font-size:1.05rem; line-height:1.5;}
+.checklist li::before{content:""; position:absolute; left:4px; top:.55em; width:7px; height:7px; border:1px solid var(--gold-ink); transform:rotate(45deg);}
+.terms{margin:4px 0 14px; display:grid; gap:14px;}
+.terms > div{border-left:2px solid var(--gold); padding-left:16px;}
+.terms dt{font-family:var(--font-sans); font-weight:600; font-size:.9rem; color:var(--navy); margin-bottom:2px;}
+.terms dd{margin:0; font-size:1.05rem; line-height:1.55;}
+.steps{counter-reset:step; list-style:none; padding:0; margin:0 0 22px; display:grid; gap:12px;}
+.steps li{counter-increment:step; position:relative; padding-left:48px; font-size:1.05rem; line-height:1.5; min-height:34px;}
+.steps li::before{content:counter(step); position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); font-family:var(--font-sans); font-weight:600; font-size:.9rem; display:flex; align-items:center; justify-content:center;}
+.steps strong{font-family:var(--font-sans); font-weight:600; font-size:.95rem; color:var(--navy); display:block;}
+
+/* Proeverijen: thema's */
+.theme-grid{list-style:none; padding:0; margin:18px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+.theme{background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:20px 20px 16px;}
+.theme-num{font-family:var(--font-sans); font-weight:600; font-size:.75rem; letter-spacing:.14em; color:var(--gold-ink);}
+.theme h3{font-size:1.08rem; margin:4px 0 8px; color:var(--navy);}
+.theme p{font-size:1.02rem; line-height:1.5; margin:0 0 10px;}
+.theme .theme-example{font-size:.98rem; font-style:italic; color:var(--ink-soft); margin:0;}
+.theme .theme-example span{font-style:normal; font-family:var(--font-sans); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-ink); margin-right:4px;}
+.badge{display:inline-block; font-family:var(--font-sans); font-weight:600; font-size:.7rem; letter-spacing:.04em; background:var(--navy); color:var(--gold); border-radius:999px; padding:3px 10px; vertical-align:.15em; white-space:nowrap;}
+
+/* Proeverijen: arrangementen */
+.arr-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:18px 0 14px;}
+.arr{background:var(--navy); color:var(--cream); border-radius:6px; padding:22px 22px 18px; text-align:center;}
+.card .arr h3{color:var(--cream); font-size:1.15rem; margin:0 0 4px;}
+.card .arr p{margin:0;}
+.arr .arr-meta{color:var(--cream-soft); font-size:1rem;}
+.arr .arr-price{font-family:var(--font-sans); font-weight:600; font-size:1.6rem; color:var(--gold); margin:10px 0 2px;}
+.arr .arr-price span{display:block; font-weight:400; font-size:.78rem; letter-spacing:.04em; color:var(--cream-soft);}
+.card .arr .arr-small{font-family:var(--font-sans); font-size:.82rem; color:var(--cream); margin-top:10px; padding-top:10px; border-top:1px solid var(--line-dark);}
+
+/* Opleidingen: examens */
+.exam-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:18px 0 20px;}
+.exam{background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:18px 18px 8px;}
+.exam h3{font-size:1.05rem; color:var(--navy); margin:0 0 10px; padding-bottom:10px; border-bottom:1px solid var(--line);}
+.exam h3 span{display:block; font-family:var(--font-serif); font-style:italic; font-weight:400; font-size:1.02rem; color:var(--ink-soft);}
+.exam dl{margin:0;}
+.exam dl > div{margin-bottom:10px;}
+.exam dt{font-family:var(--font-sans); font-weight:500; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-ink);}
+.exam dd{margin:0; font-size:1rem; line-height:1.45;}
+@media (max-width:560px){.theme, .exam{padding:16px;} .steps li{padding-left:44px;}}

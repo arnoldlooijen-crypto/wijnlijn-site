@@ -1,0 +1,37 @@
+{{> head}}
+<body data-page="over">
+
+{{> header}}
+
+<section>
+  <div class="container">
+    <div class="split">
+      <img src="{{photo}}" alt="Pety van De Wijnlijn" class="split-photo">
+      <div>
+        <span class="eyebrow">{{eyebrow}}</span>
+        <h1>{{heading}}</h1>
+{{paragraphs}}
+        <div class="over-credentials">
+{{credentials}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="container">
+    <img src="{{photo2}}" alt="Pety proeft wijn" class="photo-solo framed reveal">
+  </div>
+</section>
+
+<section class="cta-band dark">
+  <div class="container">
+    <div class="cta-btns">
+      <a href="contact.html" class="btn btn-fill">Neem contact op</a>
+      <a href="{{instagram}}" class="btn btn-line" target="_blank" rel="noopener">Volg De Wijnlijn op Instagram</a>
+    </div>
+  </div>
+</section>
+
+{{> footer}}

@@ -1,0 +1,36 @@
+{{> head}}
+<body data-page="contact">
+
+{{> header}}
+
+<section class="page-head dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{eyebrow}}</span>
+      <h1>{{heading}}</h1>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <p>{{intro}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container">
+    <div class="contact-wrap overlap">
+      <div class="contact-options">
+        <a class="contact-option" href="mailto:{{email}}">
+          <span class="label">Mail</span>
+          <span class="value">{{email}}</span>
+        </a>
+{{phoneOption}}
+        <a class="contact-option" href="{{instagram}}" target="_blank" rel="noopener">
+          <span class="label">Instagram</span>
+          <span class="value">@de.wijnlijn</span>
+        </a>
+      </div>
+      <p class="contact-legal">{{businessLine}}</p>
+    </div>
+  </div>
+</section>
+
+{{> footer}}

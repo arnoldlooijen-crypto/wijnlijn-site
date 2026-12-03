@@ -2,24 +2,19 @@
 
 ## Wat zit er in deze map
 
-De site bestaat nu uit **losse pagina's** in plaats van één lange scrollpagina, met gedeelde bestanden voor stijl en logica:
+De teksten staan in `content.json`. Bij elke push bouwt Netlify de site met `build.mjs`: dat script zet alle teksten direct in de HTML en schrijft het resultaat naar `dist/`. Daardoor zien zoekmachines en linkvoorbeelden (WhatsApp, Instagram) de volledige inhoud, ook zonder JavaScript.
 
-- `index.html` — homepage (hero + korte teaser naar de drie onderdelen)
-- `proeverijen.html` — de drie proeverij-varianten
-- `training.html` — opleidingen
-- `wijn-spijs.html` — wijn & spijs
-- `over-mij.html` — persoonlijk verhaal + reacties van gasten
-- `contact.html` — contactgegevens
-- `styles.css` — alle opmaak, gedeeld door elke pagina
-- `site.js` — gedeelde logica: menu, animaties, content laden
-- `fallback-content.js` — ingebouwde reservetekst (zie hieronder)
-- `content.json` — alle teksten en prijzen (verandert regelmatig)
-- `invulformulier.html` — los formulier waarmee je zus `content.json` overzichtelijk kan bewerken
-- `netlify.toml` — instellingen voor Netlify
+- `content.json`: alle teksten, prijzen, data en contactgegevens (`meta`: mail, telefoon, KvK, plaats)
+- `src/pages/`: de zes pagina's als sjabloon (`{{naam}}` = plek waar tekst uit `content.json` komt)
+- `src/partials/`: kop (`head`), menu (`header`) en footer, één keer voor alle pagina's. Menunamen staan in `build.mjs` (`NAV`), dus overal hetzelfde.
+- `build.mjs`: het bouwscript (alleen Node nodig, geen extra pakketten). Lokaal testen: `node build.mjs`, daarna `dist/` openen.
+- `styles.css`: alle opmaak
+- `site.js`: mobiel menu, zachte fade-in en het automatisch verbergen van verlopen aanbod (`until` in `content.json`, bijv. de Winterbox)
+- `invulformulier.html`: los formulier om `content.json` te bewerken (werkt nog met de oude indeling, zie to-do)
+- `netlify.toml`: buildcommando `node build.mjs`, publiceert `dist/`
+- `fallback-content.js`: verouderd, wordt niet meer gebruikt of gepubliceerd
 
-Omdat stijl (`styles.css`) en logica (`site.js`) nu gedeeld zijn, kun je straks een nieuwe pagina toevoegen door gewoon een nieuw HTML-bestand met dezelfde `<head>`-verwijzingen en een eigen `<script>`-blokje te maken — de opmaak volgt vanzelf mee.
-
-**Betrouwbaarheid:** als `content.json` om wat voor reden dan ook niet geladen kan worden (bijvoorbeeld bij lokaal openen zonder server), springt elke pagina automatisch terug op de tekst in `fallback-content.js`, zodat er nooit een lege pagina verschijnt.
+Knoppen als "Schrijf je in", "Boek een proeverij" en "Vraag een voorstel aan" openen een vooringevulde mail (mailto). Onderwerp en vragen staan in `content.json` (`signup`, `cta`).
 
 ## Stap 1 — GitHub
 
@@ -30,7 +25,7 @@ Omdat stijl (`styles.css`) en logica (`site.js`) nu gedeeld zijn, kun je straks 
 
 1. Log in op netlify.com → **Add new site → Import an existing project**.
 2. Kies GitHub, geef toegang, selecteer de `wijnlijn-site`-repository.
-3. Build command: laat leeg. Publish directory: `.` (root). Er is geen build-stap nodig, het is pure HTML/CSS/JS.
+3. Build command en publish directory staan in `netlify.toml` (`node build.mjs`, `dist`); in de Netlify-UI hoeft niets.
 4. Klik **Deploy**. Je krijgt een tijdelijke `iets.netlify.app`-link om te testen.
 
 ## Stap 3 — Domeinen koppelen
@@ -54,7 +49,7 @@ Status 16 okt 2026: dewijnlijn.nl en www.dewijnlijn.nl werken. dewijnlijn.com en
 2. Ze past aan wat ze wil en klikt op **Download content.json**.
 3. Ze stuurt dat bestand naar jou (mail/WhatsApp).
 4. Jij vervangt het bestand `content.json` in de GitHub-repository door de nieuwe versie en pusht.
-5. Netlify bouwt de site binnen ongeveer een minuut automatisch opnieuw — geen verdere actie nodig.
+5. Netlify bouwt de site binnen ongeveer een minuut automatisch opnieuw (`node build.mjs`) — geen verdere actie nodig. Mislukt de build (bijvoorbeeld door een typfout in `content.json`), dan blijft de vorige versie gewoon online; de foutmelding staat in Netlify onder Deploys.
 
 Let op: het invulformulier is niet met een wachtwoord beveiligd. Iedereen met de directe link kan hem openen en een JSON-bestand downloaden — maar dat overschrijft niets automatisch op de live site, want alleen jij past via GitHub de echte `content.json` aan. Voor puur familiegebruik is dat prima; deel de link verder niet breed.
 

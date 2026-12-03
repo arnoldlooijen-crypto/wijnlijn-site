@@ -1,6 +1,10 @@
 [build]
-  publish = "."
-  command = ""
+  # build.mjs zet de teksten uit content.json in de HTML en schrijft alles naar dist/
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/content.json"

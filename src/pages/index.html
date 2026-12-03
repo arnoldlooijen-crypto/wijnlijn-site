@@ -1,0 +1,40 @@
+{{> head}}
+<body data-page="home">
+
+{{> header}}
+
+<section class="hero dark">
+  <div class="container hero-grid">
+    <div class="hero-photo-wrap">
+      <div class="ring"><img src="images/pety-rood.jpg" alt="Pety van De Wijnlijn met een glas rode wijn" width="1200" height="1600"></div>
+    </div>
+    <div class="hero-brand">
+      <div class="hero-logo"><img src="images/logo-de-wijnlijn.svg" alt="De Wijnlijn" width="531" height="603"></div>
+      <p class="services">{{services}}</p>
+      <div class="hero-ctas">
+        <a href="proeverijen.html" class="btn btn-fill">{{cta1}}</a>
+        <a href="contact.html" class="btn btn-line">{{cta2}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{actueel}}
+
+<section class="intro">
+  <div class="container">
+    <h1 class="intro-title">{{h1}}</h1>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+{{lead}}
+  </div>
+</section>
+
+<section class="dark">
+  <div class="container">
+    <div class="card-grid">
+{{pillars}}
+    </div>
+  </div>
+</section>
+
+{{> footer}}

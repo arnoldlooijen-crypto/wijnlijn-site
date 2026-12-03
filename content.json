@@ -1,216 +1,525 @@
 {
-        "meta": {
-                  "businessName": "De Wijnlijn",
-                  "tagline": "De route naar het perfecte glas wijn",
-                  "email": "info@dewijnlijn.nl",
-                  "phone": "06 - XX XX XX XX",
-                  "instagram": "https://www.instagram.com/de.wijnlijn/"
+  "meta": {
+    "businessName": "De Wijnlijn",
+    "tagline": "De route naar het perfecte glas wijn",
+    "email": "info@dewijnlijn.nl",
+    "phone": "06-14756337",
+    "instagram": "https://www.instagram.com/de.wijnlijn/",
+    "kvk": "42153227",
+    "place": "Barneveld"
+  },
+  "home": {
+    "services": [
+      "Proeverijen",
+      "Opleidingen",
+      "Zakelijk advies"
+    ],
+    "lead": [
+      "Wijn is leuker als je begrijpt wat je proeft. Bij De Wijnlijn draait het om ontdekken, proeven en begrijpen, op een manier die toegankelijk, speels en vooral leuk blijft.",
+      "Of je nu meer wilt leren over wijn, samen een proeverij wilt beleven of professioneel advies zoekt voor jouw horecazaak: De Wijnlijn helpt je graag verder.",
+      "Geen stoffige verhalen of moeilijke termen om indruk te maken, maar duidelijke uitleg, goede wijnen en vooral veel aandacht voor wat jij lekker vindt.",
+      "Van een eerste kennismaking met wijn tot meer verdieping in druiven, gebieden en smaken: De Wijnlijn helpt je jouw eigen smaak beter te leren kennen."
+    ],
+    "cta1": "Bekijk de proeverijen",
+    "cta2": "Neem contact op",
+    "pillars": [
+      {
+        "title": "Proeverijen",
+        "text": "Ontdek wat er in je glas zit. Bij jou thuis, op locatie of tijdens een masterclass.",
+        "link": "proeverijen.html"
+      },
+      {
+        "title": "Opleidingen",
+        "text": "Van eerste kennismaking tot serieuze verdieping: de SDEN-opleidingen van De Wijnlijn.",
+        "link": "training.html"
+      },
+      {
+        "title": "Zakelijk advies",
+        "text": "Bedrijfsproeverijen, events en wijnadvies voor horeca. Wijn die werkt voor jouw bedrijf.",
+        "link": "wijn-spijs.html"
+      }
+    ],
+    "h1": "Wijnproeverijen en wijnopleidingen in Barneveld",
+    "seo": {
+      "title": "Wijnproeverijen en wijnopleidingen in Barneveld | De Wijnlijn",
+      "description": "De Wijnlijn in Barneveld: wijnproeverijen bij jou thuis of op locatie, SDEN-wijnopleidingen en zakelijk wijnadvies door Register Vinoloog Pety Collette-Looijen."
+    },
+    "actueel": {
+      "label": "Nu bij De Wijnlijn",
+      "items": [
+        {
+          "title": "Winterbox",
+          "text": "Bestel vóór 15 december.",
+          "until": "2026-12-15",
+          "cta": "Bestel per mail",
+          "mailSubject": "Winterbox bestellen"
         },
-        "home": {
-                  "services": ["Proeverijen", "Opleidingen", "Zakelijk advies"],
-                  "lead": [
-                              "De wijnwereld is een complexe wereld. Bij De Wijnlijn draait het om ontdekken, proeven en begrijpen, op een manier die toegankelijk, speels en vooral leuk blijft.",
-                              "Of je nu meer wilt leren over wijn, samen een proeverij wilt beleven of professioneel advies zoekt voor jouw horecazaak: De Wijnlijn helpt je graag verder.",
-                              "Geen stoffige verhalen of moeilijke termen om indruk te maken, maar duidelijke uitleg, goede wijnen en vooral veel aandacht voor wat jij lekker vindt.",
-                              "Van een eerste kennismaking met wijn tot meer verdieping in druiven, gebieden en smaken: De Wijnlijn helpt je jouw eigen smaak beter te leren kennen."
-                  ],
-                  "cta1": "Bekijk de proeverijen",
-                  "cta2": "Neem contact op",
-                  "pillars": [
-                              {
-                                            "title": "Proeverijen",
-                                            "text": "Ontdek wat er in je glas zit. Bij jou thuis, op locatie of tijdens een masterclass.",
-                                            "link": "proeverijen.html"
-                              },
-                              {
-                                            "title": "Opleidingen",
-                                            "text": "Van eerste kennismaking tot serieuze verdieping: de SDEN-opleidingen van De Wijnlijn.",
-                                            "link": "training.html"
-                              },
-                              {
-                                            "title": "Zakelijk advies",
-                                            "text": "Bedrijfsproeverijen, events en wijnadvies voor horeca. Wijn die werkt voor jouw bedrijf.",
-                                            "link": "wijn-spijs.html"
-                              }
-                  ]
+        {
+          "title": "Cadeaubonnen",
+          "text": "Verras iemand met een cadeaubon van De Wijnlijn.",
+          "cta": "Vraag een cadeaubon aan",
+          "mailSubject": "Cadeaubon"
         },
-        "proeverijen": {
-                  "eyebrow": "Proeverijen",
-                  "heading": "Ontdek wat er in je glas zit",
-                  "intro": [
-                              "Wijn hoeft niet ingewikkeld te zijn. Geen eindeloze verhalen over moeilijke gebieden of termen waar je nog nooit van hebt gehoord, maar gewoon proeven, ontdekken en begrijpen.",
-                              "Tijdens een proeverij van De Wijnlijn nemen we je op een ontspannen manier mee in de wereld van wijn. Waarom proef je fruit in de ene wijn en juist kruiden in de andere? Wat doet een druivenras met de smaak? En waarom vind jij die ene wijn fantastisch en je buurman misschien helemaal niet?",
-                              "Je hoeft vooraf niets van wijn te weten. Nieuwsgierig zijn is genoeg."
-                  ],
-                  "sections": [
-                              {
-                                            "title": "Proeverij bij jou thuis",
-                                            "text": [
-                                                            "Je hoeft de deur niet uit voor een goede wijnproeverij. De Wijnlijn komt gewoon naar je toe.",
-                                                            "Samen proeven we verschillende wijnen en ontdek je onderweg steeds iets meer over druiven, gebieden, smaken en wijn maken. Geen hoorcollege aan de keukentafel, maar een gezellige avond waarin proeven en plezier vooropstaan.",
-                                                            "Leuk voor een verjaardag, vriendinnenavond, familiefeest of gewoon omdat je zin hebt om samen iets nieuws te ontdekken.",
-                                                            "Ook voor kleine zakelijke gezelschappen kan een proeverij op locatie worden samengesteld."
-                                            ],
-                                            "fact": "Diverse thema's mogelijk, kosten vanaf €25 p.p. op basis van 8 personen. Neem vrijblijvend contact op voor meer informatie.",
-                                            "closing": "Jouw avond, jouw gezelschap en een proeverij die daarbij past."
-                              },
-                              {
-                                            "title": "Op locatie & catering",
-                                            "text": [
-                                                            "Een borrel, diner, feest of evenement nét iets meer geven?",
-                                                            "De Wijnlijn kan worden ingezet op locatie voor een complete wijnproeverij, maar ook als onderdeel van een groter evenement of cateringopdracht. Van het schenken en toelichten van de wijnen tot een interactief proefmoment voor de gasten.",
-                                                            "Het programma stemmen we af op de gelegenheid. Toegankelijk en gezellig waar het kan, met meer verdieping waar daar behoefte aan is.",
-                                                            "Zo wordt wijn geen bijzaak op het evenement, maar onderdeel van de beleving."
-                                            ]
-                              },
-                              {
-                                            "title": "Masterclass bij De Wijnlijn",
-                                            "text": [
-                                                            "Een keer écht de diepte in?",
-                                                            "Tijdens een van de masterclasses van De Wijnlijn staat iedere keer een ander onderwerp centraal. Denk aan Champagne, Italië, bijzondere druivenrassen, wijn & spijs of diverse Pinot Noir's.",
-                                                            "We zetten diverse wijnen naast elkaar en gaan samen op zoek naar de verschillen. Niet alleen luisteren, maar vooral ruiken, proeven, vergelijken en ontdekken.",
-                                                            "Ideaal voor wijnliefhebbers die al wat meer weten én voor nieuwsgierige beginners die zich graag een avond onderdompelen in één onderwerp.",
-                                                            "Geen stoffige wijnles, wel een avond waarna je anders naar je volgende glas kijkt."
-                                            ]
-                              }
-                  ]
+        {
+          "title": "Webshop",
+          "text": "Binnenkort online, met onder andere de Kywie-wijnkoelers."
+        }
+      ]
+    }
+  },
+  "proeverijen": {
+    "eyebrow": "Wijnproeverijen in Barneveld en omgeving",
+    "heading": "Ontdek wat er in je glas zit",
+    "intro": [
+      "Wijn hoeft niet ingewikkeld te zijn. Geen eindeloze verhalen over moeilijke gebieden of termen waar je nog nooit van hebt gehoord, maar gewoon proeven, ontdekken en begrijpen.",
+      "Tijdens een proeverij van De Wijnlijn nemen we je op een ontspannen manier mee in de wereld van wijn. Waarom proef je fruit in de ene wijn en juist kruiden in de andere? Wat doet een druivenras met de smaak? En waarom vind jij die ene wijn fantastisch en je buurman misschien helemaal niet?",
+      "Je hoeft vooraf niets van wijn te weten. Nieuwsgierig zijn is genoeg."
+    ],
+    "sections": [
+      {
+        "title": "Proeverij bij jou thuis",
+        "text": [
+          "Je hoeft de deur niet uit voor een goede wijnproeverij. De Wijnlijn komt gewoon naar je toe.",
+          "Samen proeven we verschillende wijnen en ontdek je onderweg steeds iets meer over druiven, gebieden, smaken en wijn maken. Geen hoorcollege aan de keukentafel, maar een gezellige avond waarin proeven en plezier vooropstaan.",
+          "Leuk voor een verjaardag, vriendinnenavond, familiefeest of gewoon omdat je zin hebt om samen iets nieuws te ontdekken.",
+          "Ook voor kleine zakelijke gezelschappen kan een proeverij op locatie worden samengesteld."
+        ],
+        "fact": "Vanaf €32,50 p.p. (vanaf 10 personen). <a href=\"#thema\">Bekijk de thema's en arrangementen hieronder.</a>",
+        "closing": "Jouw avond, jouw gezelschap en een proeverij die daarbij past."
+      },
+      {
+        "title": "Op locatie & catering",
+        "text": [
+          "Een borrel, diner, feest of evenement nét iets meer geven?",
+          "De Wijnlijn kan worden ingezet op locatie voor een complete wijnproeverij, maar ook als onderdeel van een groter evenement of cateringopdracht. Van het schenken en toelichten van de wijnen tot een interactief proefmoment voor de gasten.",
+          "Het programma stemmen we af op de gelegenheid. Toegankelijk en gezellig waar het kan, met meer verdieping waar daar behoefte aan is.",
+          "Zo wordt wijn geen bijzaak op het evenement, maar onderdeel van de beleving."
+        ]
+      },
+      {
+        "title": "Masterclass bij De Wijnlijn",
+        "text": [
+          "Een keer écht de diepte in?",
+          "Tijdens een van de masterclasses van De Wijnlijn staat iedere keer een ander onderwerp centraal. Denk aan Champagne, Italië, bijzondere druivenrassen, wijn & spijs of diverse Pinot Noirs.",
+          "We zetten diverse wijnen naast elkaar en gaan samen op zoek naar de verschillen. Niet alleen luisteren, maar vooral ruiken, proeven, vergelijken en ontdekken.",
+          "Ideaal voor wijnliefhebbers die al wat meer weten én voor nieuwsgierige beginners die zich graag een avond onderdompelen in één onderwerp.",
+          "Geen stoffige wijnles, wel een avond waarna je anders naar je volgende glas kijkt."
+        ]
+      }
+    ],
+    "seo": {
+      "title": "Wijnproeverijen in Barneveld en omgeving | De Wijnlijn",
+      "description": "Een wijnproeverij bij jou thuis, op locatie of als masterclass. Kies uit zes thema's, vanaf €32,50 p.p. Door Register Vinoloog Pety van De Wijnlijn, Barneveld."
+    },
+    "thema": {
+      "title": "Kies je thema",
+      "intro": [
+        "Zes lijnen door de wijnwereld. Jullie kiezen het thema, ik stel de wijnen samen. De wijnen hieronder zijn een indicatie: de selectie stem ik af op jullie groep."
+      ],
+      "exampleLabel": "Bijvoorbeeld",
+      "items": [
+        {
+          "name": "Eén land uitgelicht",
+          "text": "Een hele avond één wijnland, van bubbels en frisse witte wijnen tot rijpe rode wijnen uit verschillende streken.",
+          "example": "Spanje, Italië of Frankrijk"
         },
-        "opleidingen": {
-                  "eyebrow": "Opleidingen",
-                  "heading": "Meer weten over wijn? Begin gewoon met proeven.",
-                  "intro": [
-                              "Wijn kan je zo ingewikkeld maken als je zelf wilt. Bij De Wijnlijn doen we dat liever niet.",
-                              "Tijdens onze SDEN-opleidingen leer je stap voor stap begrijpen wat er in je glas gebeurt. Natuurlijk hoort daar theorie bij, maar wijn leer je uiteindelijk vooral door veel te ruiken, te vergelijken en te proeven.",
-                              "De opleidingen zijn geschikt voor enthousiaste wijnliefhebbers én voor mensen die beroepsmatig met wijn werken. Je hoeft dus echt geen wijnkenner te zijn om te beginnen.",
-                              "Welke route je kiest, bepaal je zelf."
-                  ],
-                  "courses": [
-                              {
-                                            "code": "SDEN 1",
-                                            "name": "Wijnvignet",
-                                            "subtitle": "De perfecte eerste stap in wijn",
-                                            "text": [
-                                                            "Vind je wijn leuk, maar heb je eigenlijk geen idee waarom je de ene wijn wel lekker vindt en de andere niet? Dan is SDEN 1 een mooie plek om te beginnen.",
-                                                            "Tijdens twee avonden maak je op een toegankelijke manier kennis met wijn. We kijken naar hoe wijn wordt gemaakt, bekende druivenrassen, smaken en aroma's en natuurlijk naar hoe je een wijn eigenlijk proeft.",
-                                                            "Je leert niet om moeilijke proefnotities uit je hoofd te kennen, maar juist om beter te herkennen wat jij ruikt en proeft.",
-                                                            "Na deze opleiding kijk je gegarandeerd anders naar het wijnschap."
-                                            ],
-                                            "duration": "2 avonden",
-
-                                            "tasting": "6 tot 8 wijnen per avond",
-                                            "dates": "13 & 20 januari 2027",
-                                            "price": "€115 per persoon",
-                                            "priceNote": "Exclusief lesboek t.w.v. €9",
-                                            "audience": "Voor iedereen die nieuwsgierig is naar wijn. Voorkennis is niet nodig."
-                              },
-                              {
-                                            "code": "SDEN 2",
-                                            "name": "Wijnoorkonde",
-                                            "subtitle": "Van wijn drinken naar wijn begrijpen",
-                                            "text": [
-                                                            "We gaan een stap verder.",
-                                                            "Tijdens SDEN 2 reis je in vijf avonden langs de belangrijkste wijnlanden, gebieden en druivenrassen. Je ontdekt waarom een Sauvignon Blanc uit Frankrijk anders smaakt dan eentje uit Nieuw-Zeeland en waarom klimaat, bodem en de wijnmaker zoveel invloed hebben op wat uiteindelijk in je glas terechtkomt.",
-                                                            "Naast theorie wordt er natuurlijk volop geproefd. Je leert wijnen vergelijken, smaken herkennen, etiketten beter begrijpen en makkelijker een wijn kiezen.",
-                                                            "Ook wijn & spijs komt aan bod: want waarom werkt de ene combinatie fantastisch en valt de andere compleet uit elkaar?",
-                                                            "SDEN 2 is geschikt voor wijnliefhebbers die meer verdieping zoeken, maar ook voor mensen die in horeca, catering of wijnverkoop werken."
-                                            ],
-                                            "duration": "5 avonden",
-
-                                            "tasting": "6 tot 8 wijnen per avond",
-                                            "dates": "2 & 16 februari, 2, 16 & 30 maart 2027",
-                                            "price": "€295 per persoon",
-                                            "priceNote": "Exclusief lesboek t.w.v. €44",
-                                            "audience": "Voor enthousiaste wijnliefhebbers en professionals die een stevige basis in wijnkennis willen opbouwen."
-                              },
-                              {
-                                            "code": "SDEN 3",
-                                            "name": "Wijnbrevet",
-                                            "subtitle": "Klaar om écht de wijnwereld in te duiken?",
-                                            "text": [
-                                                            "Bij SDEN 3 wordt het serieuzer. Maar zeker niet stoffiger.",
-                                                            "Tijdens acht avonden duiken we verder in druivenrassen, wijnbouw, wijnbereiding en de belangrijkste wijngebieden van de wereld. Je leert steeds analytischer proeven en ontdekt hoe klimaat, herkomst en vinificatie terugkomen in het glas.",
-                                                            "We gaan uitgebreider in op verschillende wijnstijlen, mousserende en versterkte wijnen, wijnwetgeving, bewaren en serveren en natuurlijk wijn & spijs.",
-                                                            "En misschien wel het leukste: hoe meer je leert, hoe meer je tijdens het proeven gaat herkennen.",
-                                                            "SDEN 3 is interessant voor fanatieke wijnliefhebbers, maar ook voor professionals die wijnkennis in hun werk willen gebruiken."
-                                            ],
-                                            "duration": "8 avonden",
-
-                                            "tasting": "6 tot 8 wijnen per avond",
-                                            "dates": "18 maart, 1, 8, 15, 22 & 29 april, 13 & 27 mei 2027",
-                                            "price": "€435 per persoon",
-                                            "priceNote": "Exclusief lesboek t.w.v. €49,50",
-                                            "audience": "Voor wie al een goede basis heeft en zich verder wil verdiepen in de wereld van wijn."
-                              }
-                  ],
-                  "pickerHeading": "Welke opleiding past bij jou?",
-                  "picker": [
-                              { "level": "SDEN 1", "text": "Ik vind wijn leuk en wil eindelijk eens begrijpen wat ik proef." },
-                              { "level": "SDEN 2", "text": "Ik weet al iets van wijn en wil druiven, gebieden en smaken beter leren herkennen." },
-                              { "level": "SDEN 3", "text": "Ik wil serieus de diepte in en mijn wijnkennis naar een hoger niveau brengen." }
-                  ],
-                  "closing": [
-                              "Welke route je ook kiest: bij De Wijnlijn draait het niet om zoveel mogelijk moeilijke termen kennen.",
-                              "Het draait om proeven, begrijpen en vooral meer genieten van wijn."
-                  ]
+        {
+          "name": "Oude of Nieuwe Wereld",
+          "text": "Klassiek Europa of de zonnige, eigenzinnige Nieuwe Wereld. Kies één kant, of zet ze tegenover elkaar.",
+          "example": "Frankrijk, Italië, Spanje · Zuid-Afrika, Chili, Nieuw-Zeeland"
         },
-        "zakelijk": {
-                  "eyebrow": "Zakelijk advies",
-                  "heading": "Wijn die werkt voor jouw bedrijf",
-                  "intro": [
-                              "Wijn kan iets toevoegen aan een borrel, diner of evenement. Maar dan moet het wel passen bij het moment, het gerecht én de gasten.",
-                              "De Wijnlijn helpt bedrijven om wijn toegankelijk te maken. Van een ontspannen teamproeverij tot ondersteuning tijdens een evenement of praktisch wijnadvies voor de horeca.",
-                              "Altijd zonder onnodig ingewikkeld gedoe."
-                  ],
-                  "sections": [
-                              {
-                                            "title": "Bedrijfsproeverijen",
-                                            "text": [
-                                                            "Een keer iets anders dan de standaard bedrijfsborrel?",
-                                                            "Tijdens een bedrijfsproeverij draait het om samen proeven, ontdekken en vooral een leuke avond hebben. We maken wijn begrijpelijk en zorgen ervoor dat iedereen kan aanhaken, van degene die standaard 'een droge witte' bestelt tot de fanatieke wijnliefhebber.",
-                                                            "De inhoud kan worden afgestemd op jullie gezelschap of thema. Denk bijvoorbeeld aan blindproeven, wijn & spijs, een bepaald wijnland of een gezellige wijnquiz.",
-                                                            "Geschikt voor onder andere teamuitjes, klantavonden, relatie-events en bedrijfsfeesten."
-                                            ]
-                              },
-                              {
-                                            "title": "Events & catering",
-                                            "text": [
-                                                            "Ook tijdens een diner, borrel of evenement kan De Wijnlijn worden ingezet.",
-                                                            "We denken mee over de wijnkeuze, verzorgen het schenken of creëren een interactief wijnmoment voor de gasten. Zo kunnen we aansluiten bij bestaande catering of samen een passend programma rondom wijn samenstellen.",
-                                                            "Van een goed glas bij het diner tot een complete wijnbeleving."
-                                            ]
-                              },
-                              {
-                                            "title": "Wijnadvies voor horeca",
-                                            "text": [
-                                                            "Een goede wijnkaart hoeft niet de grootste kaart te zijn.",
-                                                            "Hij moet passen bij je zaak, je gerechten, je gasten én natuurlijk bij wat je wilt verkopen.",
-                                                            "De Wijnlijn helpt horecabedrijven bij het samenstellen of verbeteren van hun wijnassortiment en wijnkaart. Daarbij kijken we niet alleen naar smaak, maar ook naar inzetbaarheid, prijsopbouw en wat logisch is voor jouw concept.",
-                                                            "Ook kunnen we ondersteunen bij wijn-spijscombinaties en het meenemen van medewerkers in het verhaal achter de wijnen.",
-                                                            "Want een team dat begrijpt wat het schenkt, verkoopt wijn een stuk makkelijker."
-                                            ]
-                              }
-                  ],
-                  "closing": "Praktisch advies, begrijpelijke wijn en een assortiment dat bij jouw zaak past."
+        {
+          "name": "Eén druif uitgelicht",
+          "text": "Hoe smaakt dezelfde druif uit een koel klimaat, en hoe uit een warm land? Een eyeopener, ook voor ervaren proevers.",
+          "example": "Pinot Noir of Chardonnay"
         },
-        "over": {
-                  "eyebrow": "Over mij",
-                  "heading": "Een liefde voor wijn",
-                  "photo": "images/pety-rood.jpg",
-                  "paragraphs": [
-                              "Een liefde voor wijn, nieuwsgierigheid naar het verhaal achter de fles en vooral veel plezier in het delen daarvan. Dat is waar De Wijnlijn uit is ontstaan.",
-                              "Ik ben Pety, 34 jaar, moeder van twee kinderen en sinds 2021 werkzaam als accountmanager wijn. In die rol adviseer ik horecarelaties over hun wijnassortiment en wijnkaart. Daarbij staat voor mij één gedachte centraal: wijn hoeft helemaal niet ingewikkeld te zijn om interessant te zijn.",
-                              "Een goede wijnkaart heeft voor mij de juiste balans tussen spanning, toegankelijkheid en vertrouwdheid. Genoeg herkenning om gasten op hun gemak te stellen, maar ook ruimte om ze eens iets nieuws te laten ontdekken. En minstens zo belangrijk: een kaart die begrijpelijk is voor de ondernemer én het personeel dat ermee werkt.",
-                              "In 2024 rondde ik de Vinologenopleiding af. Daarnaast brachten verschillende wijnreizen me de afgelopen jaren naar wijngebieden over de hele wereld. Van wijnmakers ontmoeten tot tussen de wijngaarden staan: juist die ervaringen laten zien hoeveel keuzes, tradities en verhalen er achter een glas wijn schuilgaan.",
-                              "Zelf word ik vooral enthousiast van Champagne, Riesling, Nebbiolo en Pinot Noir. Maar het leukste blijft om anderen te helpen ontdekken waar hún voorkeur ligt.",
-                              "Met De Wijnlijn wil ik wijnkennis daarom op een andere manier delen. Niet belerend, niet stoffig en zonder moeilijke termen alleen omdat het kan. Wel met enthousiasme, goede wijnen en uitleg waar je daadwerkelijk iets aan hebt."
-                  ],
-                  "credentials": ["34 jaar", "Moeder van twee kinderen", "Accountmanager wijn sinds 2021", "Vinologenopleiding, afgerond in 2024"],
-                  "photo2": "images/pety-wit.jpg"
+        {
+          "name": "Onbekende parels",
+          "text": "Minder bekende druivenrassen die minstens zo mooi zijn als de klassiekers. Voor wie iets nieuws wil proeven.",
+          "example": "laat je verrassen"
         },
-        "contact": {
-                  "eyebrow": "Contact",
-                  "heading": "Stel je vraag",
-                  "intro": "Mail of bel gerust over een proeverij, opleiding of zakelijk advies. Je krijgt binnen twee werkdagen reactie."
+        {
+          "name": "Duitstalige regio's",
+          "text": "Fris, elegant en verrassend veelzijdig: van Riesling langs de Moezel tot Grüner Veltliner uit Oostenrijk.",
+          "example": "Duitsland, Oostenrijk, Südtirol"
         },
-        "testimonials": []
+        {
+          "name": "Bubbels",
+          "badge": "+ €10 p.p.",
+          "text": "Wat maakt Champagne anders dan Cava of Prosecco, en wat maakt een Engelse bubbel zo bijzonder?",
+          "example": "Champagne, Cava, Prosecco, Zuid-Afrikaanse en Engelse bubbels"
+        }
+      ]
+    },
+    "arrangement": {
+      "title": "Kies je arrangement",
+      "intro": [
+        "Beide arrangementen passen bij elk thema. Het verschil zit in het aantal wijnen, en dus in hoe diep we erin duiken."
+      ],
+      "priceLabel": "p.p. vanaf 10 personen",
+      "smallGroupLabel": "8 of 9 personen",
+      "options": [
+        {
+          "name": "Proeverij",
+          "wines": "6 wijnen",
+          "duration": "ca. 2 uur",
+          "price": "€32,50",
+          "priceSmallGroup": "€37,50"
+        },
+        {
+          "name": "Uitgebreide proeverij",
+          "wines": "8 wijnen",
+          "duration": "ca. 2,5 uur",
+          "price": "€37,50",
+          "priceSmallGroup": "€42,50"
+        }
+      ],
+      "note": "Alle prijzen zijn inclusief btw. Voor het thema Bubbels geldt een meerprijs van €10 p.p.",
+      "includedTitle": "Inbegrepen",
+      "included": [
+        "Alle wijnen van het arrangement",
+        "Begeleiding door een Register Vinoloog",
+        "Glaswerk voor iedereen",
+        "Brood om de smaak te neutraliseren",
+        "Spuugbakken en overige benodigdheden",
+        "Proefformulieren van De Wijnlijn",
+        "Opbouwen en opruimen"
+      ],
+      "includedNote": "Jullie zorgen alleen voor een tafel en een gezellig gezelschap.",
+      "takeHomeTitle": "Wijn mee naar huis?",
+      "takeHome": "Een nieuwe favoriet ontdekt? Je kunt de wijnen achteraf bestellen. Je betaalt vooraf en laat ze bezorgen of haalt ze op."
+    },
+    "werkwijze": {
+      "title": "Zo werkt het & voorwaarden",
+      "steps": [
+        {
+          "title": "Kies je thema en arrangement",
+          "text": "6 wijnen (ca. 2 uur) of 8 wijnen (ca. 2,5 uur)."
+        },
+        {
+          "title": "Plan de datum",
+          "text": "We spreken samen een datum, tijd en locatie af."
+        },
+        {
+          "title": "Proosten maar",
+          "text": "Ik stel de wijnen samen en kom met alles wat nodig is."
+        }
+      ],
+      "terms": [
+        {
+          "label": "Aantal personen",
+          "text": "Een proeverij kan vanaf 8 personen. Wijzigingen in het aantal graag uiterlijk een week van tevoren doorgeven."
+        },
+        {
+          "label": "Optie",
+          "text": "Een gewenste datum houd ik twee weken voor je vast."
+        },
+        {
+          "label": "Betaling",
+          "text": "Bij akkoord betaal je 50% aanbetaling, daarna staat de datum vast. De andere 50% betaal je uiterlijk een week voor de proeverij."
+        },
+        {
+          "label": "Verplaatsen of annuleren",
+          "text": "Tot 14 dagen voor de proeverij verplaats je kosteloos. Annuleer je binnen 14 dagen, dan krijg je de aanbetaling niet terug."
+        }
+      ],
+      "closing": "Zin in een avond wijn? Mail naar {email} of bel {phone}."
+    },
+    "cta": {
+      "label": "Boek een proeverij",
+      "mailSubject": "Proeverij aanvragen",
+      "mailBody": [
+        "Naam:",
+        "Telefoon:",
+        "Gewenste datum:",
+        "Aantal personen:",
+        "Thema:",
+        "Arrangement (6 of 8 wijnen):"
+      ]
+    }
+  },
+  "opleidingen": {
+    "eyebrow": "SDEN-opleidingen in Barneveld",
+    "heading": "Meer weten over wijn? Begin gewoon met proeven.",
+    "intro": [
+      "Wijn kan je zo ingewikkeld maken als je zelf wilt. Bij De Wijnlijn doen we dat liever niet.",
+      "Tijdens onze SDEN-opleidingen leer je stap voor stap begrijpen wat er in je glas gebeurt. Natuurlijk hoort daar theorie bij, maar wijn leer je uiteindelijk vooral door veel te ruiken, te vergelijken en te proeven.",
+      "De opleidingen zijn geschikt voor enthousiaste wijnliefhebbers én voor mensen die beroepsmatig met wijn werken. Je hoeft dus echt geen wijnkenner te zijn om te beginnen.",
+      "Welke route je kiest, bepaal je zelf."
+    ],
+    "courses": [
+      {
+        "code": "SDEN 1",
+        "name": "Wijnvignet",
+        "subtitle": "De perfecte eerste stap in wijn",
+        "text": [
+          "Vind je wijn leuk, maar heb je eigenlijk geen idee waarom je de ene wijn wel lekker vindt en de andere niet? Dan is SDEN 1 een mooie plek om te beginnen.",
+          "Tijdens twee avonden maak je op een toegankelijke manier kennis met wijn. We kijken naar hoe wijn wordt gemaakt, bekende druivenrassen, smaken en aroma's en natuurlijk naar hoe je een wijn eigenlijk proeft.",
+          "Je leert niet om moeilijke proefnotities uit je hoofd te kennen, maar juist om beter te herkennen wat jij ruikt en proeft.",
+          "Na deze opleiding kijk je gegarandeerd anders naar het wijnschap."
+        ],
+        "duration": "2 avonden",
+        "tasting": "6 tot 8 wijnen per avond",
+        "dates": "13 & 20 januari 2027",
+        "price": "€115 per persoon",
+        "audience": "Voor iedereen die nieuwsgierig is naar wijn. Voorkennis is niet nodig.",
+        "bookPrice": "€9"
+      },
+      {
+        "code": "SDEN 2",
+        "name": "Wijnoorkonde",
+        "subtitle": "Van wijn drinken naar wijn begrijpen",
+        "text": [
+          "We gaan een stap verder.",
+          "Tijdens SDEN 2 reis je in vijf avonden langs de belangrijkste wijnlanden, gebieden en druivenrassen. Je ontdekt waarom een Sauvignon Blanc uit Frankrijk anders smaakt dan eentje uit Nieuw-Zeeland en waarom klimaat, bodem en de wijnmaker zoveel invloed hebben op wat uiteindelijk in je glas terechtkomt.",
+          "Naast theorie wordt er natuurlijk volop geproefd. Je leert wijnen vergelijken, smaken herkennen, etiketten beter begrijpen en makkelijker een wijn kiezen.",
+          "Ook wijn & spijs komt aan bod: want waarom werkt de ene combinatie fantastisch en valt de andere compleet uit elkaar?",
+          "SDEN 2 is geschikt voor wijnliefhebbers die meer verdieping zoeken, maar ook voor mensen die in horeca, catering of wijnverkoop werken."
+        ],
+        "duration": "5 avonden",
+        "tasting": "6 tot 8 wijnen per avond",
+        "dates": "2 & 16 februari, 2, 16 & 30 maart 2027",
+        "price": "€295 per persoon",
+        "audience": "Voor enthousiaste wijnliefhebbers en professionals die een stevige basis in wijnkennis willen opbouwen.",
+        "bookPrice": "€44"
+      },
+      {
+        "code": "SDEN 3",
+        "name": "Wijnbrevet",
+        "subtitle": "Klaar om écht de wijnwereld in te duiken?",
+        "text": [
+          "Bij SDEN 3 wordt het serieuzer. Maar zeker niet stoffiger.",
+          "Tijdens acht avonden duiken we verder in druivenrassen, wijnbouw, wijnbereiding en de belangrijkste wijngebieden van de wereld. Je leert steeds analytischer proeven en ontdekt hoe klimaat, herkomst en vinificatie terugkomen in het glas.",
+          "We gaan uitgebreider in op verschillende wijnstijlen, mousserende en versterkte wijnen, wijnwetgeving, bewaren en serveren en natuurlijk wijn & spijs.",
+          "En misschien wel het leukste: hoe meer je leert, hoe meer je tijdens het proeven gaat herkennen.",
+          "SDEN 3 is interessant voor fanatieke wijnliefhebbers, maar ook voor professionals die wijnkennis in hun werk willen gebruiken."
+        ],
+        "duration": "8 avonden",
+        "tasting": "6 tot 8 wijnen per avond",
+        "dates": "18 maart, 1, 8, 15, 22 & 29 april, 13 & 27 mei 2027",
+        "price": "€435 per persoon",
+        "audience": "Voor wie al een goede basis heeft en zich verder wil verdiepen in de wereld van wijn.",
+        "bookPrice": "€49,50"
+      }
+    ],
+    "pickerHeading": "Welke opleiding past bij jou?",
+    "picker": [
+      {
+        "level": "SDEN 1",
+        "text": "Ik vind wijn leuk en wil eindelijk eens begrijpen wat ik proef."
+      },
+      {
+        "level": "SDEN 2",
+        "text": "Ik weet al iets van wijn en wil druiven, gebieden en smaken beter leren herkennen."
+      },
+      {
+        "level": "SDEN 3",
+        "text": "Ik wil serieus de diepte in en mijn wijnkennis naar een hoger niveau brengen."
+      }
+    ],
+    "closing": [
+      "Welke route je ook kiest: bij De Wijnlijn draait het niet om zoveel mogelijk moeilijke termen kennen.",
+      "Het draait om proeven, begrijpen en vooral meer genieten van wijn."
+    ],
+    "seo": {
+      "title": "SDEN-wijnopleidingen in Barneveld | De Wijnlijn",
+      "description": "Wijnvignet (SDEN 1), Wijnoorkonde (SDEN 2) en Wijnbrevet (SDEN 3) in kleine groepen in Barneveld. Data, prijzen, examens en inschrijven."
+    },
+    "signup": {
+      "label": "Schrijf je in",
+      "mailSubject": "Inschrijving {code} {name}",
+      "mailBody": [
+        "Naam:",
+        "Telefoon:",
+        "Aantal personen:",
+        "Lesboek ({bookPrice}): ja / nee"
+      ]
+    },
+    "cta": {
+      "label": "Schrijf je in",
+      "mailSubject": "Inschrijving opleiding",
+      "mailBody": [
+        "Naam:",
+        "Telefoon:",
+        "Opleiding (SDEN 1, 2 of 3):",
+        "Aantal personen:",
+        "Lesboek meebestellen: ja / nee"
+      ]
+    },
+    "praktisch": {
+      "title": "Praktische info",
+      "items": [
+        {
+          "label": "Wat is SDEN?",
+          "text": "SDEN verzorgt de landelijk erkende wijnexamens in Nederland. Met een SDEN-diploma laat je zien dat je wijnkennis op een officieel niveau ligt. SDEN 3 geeft bovendien toegang tot de Vinologenopleiding."
+        },
+        {
+          "label": "Waar en wanneer?",
+          "text": "De lessen zijn in Barneveld, aan de <a href=\"https://www.google.com/maps/search/?api=1&amp;query=Nederwoudseweg+31+Barneveld\" target=\"_blank\" rel=\"noopener\">Nederwoudseweg 31</a>. SDEN 1 loopt van 19:30 tot 22:00 uur, SDEN 2 en 3 van 19:30 tot 22:15 uur. Fietsen kun je op het terrein zetten, auto's parkeer je in de vakken aan de weg voor de locatie."
+        },
+        {
+          "label": "Kleine groepen",
+          "text": "We werken met kleine groepen, zodat er tijd is voor vragen en iedereen goed kan meeproeven."
+        },
+        {
+          "label": "Lesboek",
+          "text": "Het officiële SDEN-lesboek is niet bij de prijs inbegrepen. Je kunt het bij je inschrijving meebestellen (SDEN 1 €9, SDEN 2 €44, SDEN 3 €49,50). Heb je het boek al? Dan hoeft dat niet."
+        }
+      ]
+    },
+    "examen": {
+      "title": "Het examen",
+      "intro": [
+        "Elke opleiding sluit je af met het officiële SDEN-examen. Je slaagt met 60% van de punten goed (een 6). Je legitimeert je bij de start en je gebruikt alleen de materialen die SDEN verstrekt."
+      ],
+      "labels": [
+        "Vorm",
+        "Vragen",
+        "Tijd",
+        "Geslaagd",
+        "Examengeld"
+      ],
+      "levels": [
+        {
+          "level": "SDEN 1",
+          "name": "Wijnvignet",
+          "values": [
+            "Online, meerkeuze",
+            "20",
+            "20 minuten",
+            "12 van de 20 goed",
+            "€15"
+          ]
+        },
+        {
+          "level": "SDEN 2",
+          "name": "Wijnoorkonde",
+          "values": [
+            "Schriftelijk, meerkeuze + proeven",
+            "46 theorie + minimaal 4 proefvragen",
+            "60 minuten",
+            "30 van de 50 goed",
+            "€97,50"
+          ]
+        },
+        {
+          "level": "SDEN 3",
+          "name": "Wijnbrevet",
+          "values": [
+            "Schriftelijk, meerkeuze + proeven",
+            "54 theorie + maximaal 6 proefvragen",
+            "75 minuten",
+            "36 van de 60 goed, waarvan minimaal 2 proefvragen",
+            "€122,50"
+          ]
+        }
+      ],
+      "text": [
+        "Het examen doe je niet tijdens de lessen: je schrijft je er zelf voor in. Het SDEN 1-examen maak je online via <a href=\"https://examens.drankenacademy.nl/wijn/\" target=\"_blank\" rel=\"noopener\">examens.drankenacademy.nl</a>: je registreert je, betaalt €15 en start direct het examen van 20 minuten. Geslaagd? Dan ontvang je het Wijnvignet op je naam.",
+        "De examens voor SDEN 2 en 3 worden georganiseerd door de Wijnacademie, onder andere in Maarn en Amsterdam, op donderdagavond om 20:00 uur. Data en inschrijven: <a href=\"https://wijnacademie.nl/examen-events\" target=\"_blank\" rel=\"noopener\">wijnacademie.nl/examen-events</a>. Het examengeld betaal je bij je inschrijving voor het examen, los van het lesgeld.",
+        "Alle examendata vind je ook in de <a href=\"https://www.sden.nl/examenagenda/agenda\" target=\"_blank\" rel=\"noopener\">examenagenda van SDEN</a>. Tip: schrijf je op tijd in, want examens kunnen vol raken. Zak je toch? Dan kun je herexamen doen.",
+        "Meer weten? Lees de <a href=\"https://www.sden.nl/exameneisen/exameneisen\" target=\"_blank\" rel=\"noopener\">officiële examenregels van SDEN</a>."
+      ]
+    },
+    "inschrijven": {
+      "title": "Inschrijven & annuleren",
+      "signupTitle": "Inschrijven",
+      "signup": [
+        "Inschrijven doe je door te mailen naar {email}, of met de knop ‘Schrijf je in’ bij de opleiding. Vermeld je naam, telefoonnummer, welke opleiding je wilt volgen en of je het lesboek wilt meebestellen. Je ontvangt binnen twee werkdagen een bevestiging en de factuur. Het lesgeld betaal je bij inschrijving; na ontvangst van je betaling is je plek definitief."
+      ],
+      "cancelTitle": "Annuleren",
+      "cancel": [
+        "Tot 14 dagen voor de eerste les annuleer je kosteloos.",
+        "Tussen 14 en 7 dagen voor de eerste les betaal je 50% van het lesgeld.",
+        "Binnen 7 dagen voor de eerste les, of na de start, betaal je het volledige bedrag.",
+        "Kun je toch niet? Iemand anders mag altijd kosteloos je plek overnemen. Of je stapt één keer gratis over naar een volgende groep, als daar plek is.",
+        "Een besteld lesboek kan niet retour.",
+        "Een gemiste les wordt niet terugbetaald.",
+        "Zijn er te weinig aanmeldingen? Dan kan De Wijnlijn een opleiding verplaatsen of annuleren. Je krijgt dan je geld volledig terug of schuift kosteloos door."
+      ],
+      "cancelNote": "Annuleren doe je per mail naar {email}."
+    }
+  },
+  "zakelijk": {
+    "eyebrow": "Zakelijk advies",
+    "heading": "Wijn die werkt voor jouw bedrijf",
+    "intro": [
+      "Wijn kan iets toevoegen aan een borrel, diner of evenement. Maar dan moet het wel passen bij het moment, het gerecht én de gasten.",
+      "De Wijnlijn helpt bedrijven om wijn toegankelijk te maken. Van een ontspannen teamproeverij tot ondersteuning tijdens een evenement of praktisch wijnadvies voor de horeca.",
+      "Altijd zonder onnodig ingewikkeld gedoe."
+    ],
+    "sections": [
+      {
+        "title": "Bedrijfsproeverijen",
+        "text": [
+          "Een keer iets anders dan de standaard bedrijfsborrel?",
+          "Tijdens een bedrijfsproeverij draait het om samen proeven, ontdekken en vooral een leuke avond hebben. We maken wijn begrijpelijk en zorgen ervoor dat iedereen kan aanhaken, van degene die standaard 'een droge witte' bestelt tot de fanatieke wijnliefhebber.",
+          "De inhoud kan worden afgestemd op jullie gezelschap of thema. Denk bijvoorbeeld aan blindproeven, wijn & spijs, een bepaald wijnland of een gezellige wijnquiz.",
+          "Geschikt voor onder andere teamuitjes, klantavonden, relatie-events en bedrijfsfeesten."
+        ]
+      },
+      {
+        "title": "Events & catering",
+        "text": [
+          "Ook tijdens een diner, borrel of evenement kan De Wijnlijn worden ingezet.",
+          "We denken mee over de wijnkeuze, verzorgen het schenken of creëren een interactief wijnmoment voor de gasten. Zo kunnen we aansluiten bij bestaande catering of samen een passend programma rondom wijn samenstellen.",
+          "Van een goed glas bij het diner tot een complete wijnbeleving."
+        ]
+      },
+      {
+        "title": "Wijnadvies voor horeca",
+        "text": [
+          "Een goede wijnkaart hoeft niet de grootste kaart te zijn.",
+          "Hij moet passen bij je zaak, je gerechten, je gasten én natuurlijk bij wat je wilt verkopen.",
+          "De Wijnlijn helpt horecabedrijven bij het samenstellen of verbeteren van hun wijnassortiment en wijnkaart. Daarbij kijken we niet alleen naar smaak, maar ook naar inzetbaarheid, prijsopbouw en wat logisch is voor jouw concept.",
+          "Ook kunnen we ondersteunen bij wijn-spijscombinaties en het meenemen van medewerkers in het verhaal achter de wijnen.",
+          "Want een team dat begrijpt wat het schenkt, verkoopt wijn een stuk makkelijker."
+        ]
+      }
+    ],
+    "closing": "Praktisch advies, begrijpelijke wijn en een assortiment dat bij jouw zaak past.",
+    "seo": {
+      "title": "Zakelijk wijnadvies en bedrijfsproeverijen | De Wijnlijn",
+      "description": "Bedrijfsproeverijen, wijn bij events en catering, en wijnadvies voor horeca: wijnkaart, assortiment en personeel. De Wijnlijn, Barneveld."
+    },
+    "cta": {
+      "label": "Vraag een voorstel aan",
+      "mailSubject": "Voorstel zakelijk advies"
+    }
+  },
+  "over": {
+    "eyebrow": "Over mij",
+    "heading": "Een liefde voor wijn",
+    "photo": "images/pety-rood.jpg",
+    "paragraphs": [
+      "Een liefde voor wijn, nieuwsgierigheid naar het verhaal achter de fles en vooral veel plezier in het delen daarvan. Dat is waar De Wijnlijn uit is ontstaan.",
+      "Ik ben Pety, 34 jaar, moeder van twee kinderen en sinds 2021 werkzaam als accountmanager wijn. In die rol adviseer ik horecarelaties over hun wijnassortiment en wijnkaart. Daarbij staat voor mij één gedachte centraal: wijn hoeft helemaal niet ingewikkeld te zijn om interessant te zijn.",
+      "Een goede wijnkaart heeft voor mij de juiste balans tussen spanning, toegankelijkheid en vertrouwdheid. Genoeg herkenning om gasten op hun gemak te stellen, maar ook ruimte om ze eens iets nieuws te laten ontdekken. En minstens zo belangrijk: een kaart die begrijpelijk is voor de ondernemer én het personeel dat ermee werkt.",
+      "In 2024 rondde ik de Vinologenopleiding af. Daarnaast brachten verschillende wijnreizen me de afgelopen jaren naar wijngebieden over de hele wereld. Van wijnmakers ontmoeten tot tussen de wijngaarden staan: juist die ervaringen laten zien hoeveel keuzes, tradities en verhalen er achter een glas wijn schuilgaan.",
+      "Zelf word ik vooral enthousiast van Champagne, Riesling, Nebbiolo en Pinot Noir. Maar het leukste blijft om anderen te helpen ontdekken waar hún voorkeur ligt.",
+      "Met De Wijnlijn wil ik wijnkennis daarom op een andere manier delen. Niet belerend, niet stoffig en zonder moeilijke termen alleen omdat het kan. Wel met enthousiasme, goede wijnen en uitleg waar je daadwerkelijk iets aan hebt."
+    ],
+    "credentials": [
+      "Register Vinoloog",
+      "34 jaar",
+      "Moeder van twee kinderen",
+      "Accountmanager wijn sinds 2021",
+      "Vinologenopleiding, afgerond in 2024"
+    ],
+    "photo2": "images/pety-wit.jpg",
+    "seo": {
+      "title": "Over mij: Pety Collette-Looijen, Register Vinoloog | De Wijnlijn",
+      "description": "Pety Collette-Looijen, Register Vinoloog en accountmanager wijn, over De Wijnlijn: wijn toegankelijk en leuk maken, vanuit Barneveld."
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "heading": "Stel je vraag",
+    "intro": "Mail of bel gerust over een proeverij, opleiding of zakelijk advies. Je krijgt binnen twee werkdagen reactie.",
+    "seo": {
+      "title": "Contact | De Wijnlijn, Barneveld",
+      "description": "Mail of bel De Wijnlijn in Barneveld over een wijnproeverij, een SDEN-opleiding of zakelijk wijnadvies."
+    }
+  },
+  "testimonials": []
 }

@@ -1,0 +1,48 @@
+{{> head}}
+<body data-page="opleidingen">
+
+{{> header}}
+
+<section class="page-head dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{eyebrow}}</span>
+      <h1>{{heading}}</h1>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+{{intro}}
+    </div>
+  </div>
+</section>
+
+<section class="page-body">
+  <div class="container">
+    <img src="images/wijnflessen.jpg" alt="Wand vol liggende wijnflessen in een kelder" width="1440" height="960" class="page-photo">
+    <div class="stack">
+{{courses}}
+{{infoBlocks}}
+    </div>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{pickerHeading}}</h2>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="picker">
+{{picker}}
+    </div>
+    <div class="closing-text">
+{{closing}}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band dark">
+  <div class="container">
+    {{cta}}
+  </div>
+</section>
+
+{{> footer}}

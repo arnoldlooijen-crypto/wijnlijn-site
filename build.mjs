@@ -136,26 +136,61 @@ function renderProeverijen() {
     [paras(s.text), s.fact ? `<p class="fact">${rich(s.fact)}</p>` : '', s.closing ? `<p class="closing">${rich(s.closing)}</p>` : '']
       .filter(Boolean).join('\n'));
 
-  // Blok: thema's
+  // Blok: thema's. Zonder JavaScript blijft dit een gewoon raster. site.js maakt
+  // de kaarten kiesbaar en zet het wijnglas uit het sjabloon ernaast.
   const t = d.thema;
+  const themeMail = (name) => d.cta ? mailto(`${d.cta.mailSubject}: thema ${name}`, d.cta.mailBody) : '';
+  const glassTpl = `<template id="thema-glass-tpl">
+  <div class="glass-col">
+    <svg class="glass" viewBox="0 0 200 300" width="200" height="300" aria-hidden="true" focusable="false">
+      <defs><clipPath id="glass-bowl"><path d="M44 24 L156 24 C156 112 138 168 100 168 C62 168 44 112 44 24 Z"/></clipPath></defs>
+      <g clip-path="url(#glass-bowl)">
+        <g class="glass-fill"><g class="glass-slosh"><g class="glass-wave"><path class="glass-liquid" d="M-100 82 Q-75 75 -50 82 T0 82 T50 82 T100 82 T150 82 T200 82 T250 82 T300 82 V200 H-100 Z"/></g></g></g>
+        <g class="glass-bubbles">
+          <circle cx="86" cy="160" r="2.6"/><circle cx="104" cy="164" r="2"/><circle cx="116" cy="158" r="2.4"/><circle cx="96" cy="150" r="1.8"/>
+        </g>
+      </g>
+      <path class="glass-line" d="M44 24 L156 24 C156 112 138 168 100 168 C62 168 44 112 44 24 Z"/>
+      <path class="glass-line" d="M100 168 L100 262"/>
+      <path class="glass-line" d="M58 266 Q100 254 142 266"/>
+      <path class="glass-shine" d="M60 40 C60 90 66 120 78 140"/>
+    </svg>
+    <p class="glass-caption" id="glass-caption"></p>
+    <a class="btn btn-fill theme-cta" aria-disabled="true" aria-describedby="glass-caption" data-magnetic data-ready="Boek dit thema"><span class="mag-label">Kies eerst een thema</span></a>
+  </div>
+</template>`;
   const themaHtml = t ? cardBlock(t.title, `${paras(t.intro)}
+<div class="theme-layout">
 <ol class="theme-grid">
-${t.items.map((it, i) => `  <li class="theme">
+${t.items.map((it, i) => `  <li class="theme" data-name="${attr(it.name)}" data-mail="${themeMail(it.name)}">
     <span class="theme-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
     <h3>${esc(it.name)}${it.badge ? ` <span class="badge">${esc(it.badge)}</span>` : ''}</h3>
     <p>${rich(it.text)}</p>
     <p class="theme-example"><span>${esc(t.exampleLabel || 'Bijvoorbeeld')}:</span> ${rich(it.example)}</p>
   </li>`).join('\n')}
-</ol>`, { id: 'thema', cls: 'card-wide' }) : '';
+</ol>
+${glassTpl}
+</div>`, { id: 'thema', cls: 'card-wide' }) : '';
 
   // Blok: arrangementen
   const ar = d.arrangement;
+  // De schakelaar staat verborgen in de HTML; site.js zet hem aan en verbergt
+  // dan de losse regels voor kleine groepen (zonder JavaScript blijven die staan).
+  const smallUnit = `p.p. bij ${ar ? ar.smallGroupLabel : ''}`;
   const arrHtml = ar ? cardBlock(ar.title, `${paras(ar.intro)}
+<div class="group-switch" hidden>
+  <span class="gs-label" data-set="false">10 of meer personen</span>
+  <button type="button" class="gs-btn" role="switch" aria-checked="false" aria-labelledby="gs-small">
+    <span class="gs-track" aria-hidden="true"></span>
+    <span class="gs-knob" aria-hidden="true"><span class="gs-dot"></span></span>
+  </button>
+  <span class="gs-label" id="gs-small" data-set="true">${esc(ar.smallGroupLabel)}</span>
+</div>
 <div class="arr-grid">
 ${ar.options.map((o) => `  <div class="arr">
     <h3>${esc(o.name)}</h3>
     <p class="arr-meta">${esc(o.wines)} · ${esc(o.duration)}</p>
-    <p class="arr-price">${esc(o.price)} <span>${esc(ar.priceLabel)}</span></p>
+    <p class="arr-price"><span class="arr-amount" data-small="${attr(o.priceSmallGroup)}">${esc(o.price)}</span> <span class="arr-unit" data-small="${attr(smallUnit)}">${esc(ar.priceLabel)}</span></p>
     <p class="arr-small">${esc(ar.smallGroupLabel)}: ${esc(o.priceSmallGroup)} p.p.</p>
   </div>`).join('\n')}
 </div>
@@ -198,11 +233,14 @@ ${d.cta ? `<p><a class="btn btn-fill" href="${mailto(d.cta.mailSubject, d.cta.ma
 function renderOpleidingen() {
   const d = data.opleidingen;
   const su = d.signup;
-  const courses = (d.courses || []).map((c) => {
+  const signupHref = (c) => {
     const vars = { code: c.code, name: c.name, bookPrice: c.bookPrice || '' };
+    return mailto(fill(su.mailSubject, vars), (su.mailBody || []).map((l) => fill(l, vars)));
+  };
+  const courses = (d.courses || []).map((c) => {
     const priceNote = c.bookPrice ? `Exclusief lesboek t.w.v. ${c.bookPrice}` : (c.priceNote || '');
     const metaItem = (label, value) => value ? `    <div><strong>${esc(label)}</strong>${rich(value)}</div>` : '';
-    const btn = su ? `  <p class="course-cta"><a class="btn btn-fill" href="${mailto(fill(su.mailSubject, vars), (su.mailBody || []).map((l) => fill(l, vars)))}">${esc(su.label)}</a></p>` : '';
+    const btn = su ? `  <p class="course-cta"><a class="btn btn-fill" href="${signupHref(c)}">${esc(su.label)}</a></p>` : '';
     return `<div class="course reveal">
   <div class="course-head">
     <h2>${esc(c.code)} - ${esc(c.name)}</h2>
@@ -245,6 +283,34 @@ ${ins.cancel.map((x) => `  <li>${rich(x)}</li>`).join('\n')}
 </ul>
 <p>${rich(ins.cancelNote)}</p>`, { id: 'inschrijven', cls: 'card-wide' }));
 
+  // Kiezer: zonder JavaScript blijft het raster (.picker) staan. site.js zet dit
+  // sjabloon ervoor in de plaats: pillenbalk met één detailpaneel (ARIA-tabs).
+  // Gegevens per niveau komen uit picker en courses, gekoppeld op code.
+  const byCode = Object.fromEntries((d.courses || []).map((c) => [c.code, c]));
+  const pk = (d.picker || []).filter((p) => byCode[p.level]);
+  const pkMeta = (label, value, cls) => value ? `        <div${cls ? ` class="${cls}"` : ''}><dt>${esc(label)}</dt><dd>${rich(value)}</dd></div>` : '';
+  const pickerTabs = pk.length ? `<template id="picker-tpl">
+  <div class="pk">
+    <div class="pk-bar" role="tablist" aria-labelledby="picker-heading">
+      <span class="pk-ind" aria-hidden="true"></span>
+${pk.map((p, i) => `      <button type="button" class="pk-tab" role="tab" id="pk-tab-${i}" aria-controls="pk-pane-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(p.level)}</button>`).join('\n')}
+    </div>
+    <div class="pk-panel">
+${pk.map((p, i) => {
+    const c = byCode[p.level];
+    return `      <div class="pk-pane${i ? ' is-off' : ''}" role="tabpanel" id="pk-pane-${i}" aria-labelledby="pk-tab-${i}" tabindex="0">
+        <p class="pk-quote">“${rich(p.text)}”</p>
+        <p class="pk-title"><strong>${esc(c.code)} · ${esc(c.name)}</strong> <span>${rich(c.subtitle)}</span></p>
+        <dl class="pk-meta">
+${[pkMeta('Duur', c.duration), pkMeta('Data', c.dates, 'pk-dates'), pkMeta('Prijs', c.price)].filter(Boolean).join('\n')}
+        </dl>
+${su ? `        <a class="btn btn-fill" href="${signupHref(c)}">Schrijf je in voor ${esc(c.code)}</a>` : ''}
+      </div>`;
+  }).join('\n')}
+    </div>
+  </div>
+</template>` : '';
+
   return {
     seo: d.seo,
     eyebrow: esc(d.eyebrow),
@@ -254,6 +320,7 @@ ${ins.cancel.map((x) => `  <li>${rich(x)}</li>`).join('\n')}
     infoBlocks: blocks.join('\n'),
     pickerHeading: esc(d.pickerHeading),
     picker: (d.picker || []).map((p) => `      <div><strong>${esc(p.level)}</strong><span>${rich(p.text)}</span></div>`).join('\n'),
+    pickerTabs,
     closing: paras(d.closing),
     cta: d.cta ? `<a href="${mailto(d.cta.mailSubject, d.cta.mailBody)}" class="btn btn-fill">${esc(d.cta.label)}</a>` : '',
   };

@@ -10,24 +10,37 @@
 
 :root{
   --navy:#172234;
-  --navy-deep:#101827;
-  --navy-soft:#1E2B40;
+  --navy-deep:#0D1829;
+  --navy-soft:#232E41;          /* verhoogd vlak op navy: lichter in plaats van schaduw */
   --gold:#D4B676;
-  --gold-soft:#E4CF9F;
+  --gold-soft:#ECCD8D;
   --logo-accent:#E7B92F;      /* goud van de dienstenregel in het officiële logo */
-  --gold-ink:#7D5F27;          /* goud voor tekst op licht (contrast 5,4:1) */
+  --gold-ink:#7A5F1D;          /* goud voor tekst op licht (contrast minstens 4,8:1) */
   --cream:#F3EAD8;             /* tekst op navy */
-  --cream-soft:#C8C0AE;        /* secundaire tekst op navy */
+  --cream-soft:#C9C0AE;        /* secundaire tekst op navy */
   --paper:#F8F3E9;
-  --paper-deep:#EFE6D3;
+  --paper-deep:#EFE6D4;
   --white:#FFFDF8;
   --ink:#172234;
-  --ink-soft:#4B5568;
-  --line:#E5D9BF;
+  --ink-soft:#48556A;
+  --line:rgb(168 133 58 / .3); /* met alpha, past op elke lichte achtergrond */
   --line-dark:rgba(212,182,118,.28);
   --font-sans:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif:'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
   --max-w:1120px;
+}
+/* Tinten van de merkkleuren: zelfde tint en chroma, alleen de lichtheid verschilt.
+   De hexwaarden hierboven zijn dezelfde kleuren, als terugval voor oudere browsers. */
+@supports (color: oklch(0% 0 0)){
+  :root{
+    --navy-deep:oklch(20.9% .038 260);   /* van --navy  (25,1% .038 260) */
+    --navy-soft:oklch(30% .038 260);
+    --ink-soft:oklch(44.8% .038 260);
+    --gold-soft:oklch(86% .089 85.3);    /* van --gold  (78,8% .089 85.3) */
+    --gold-ink:oklch(50% .089 85.3);
+    --cream-soft:oklch(81% .026 84.6);   /* van --cream (93,9% .026 84.6) */
+    --paper-deep:oklch(92.7% .026 84.6);
+  }
 }
 
 *{box-sizing:border-box;}
@@ -77,7 +90,7 @@ nav.links a:hover, nav.links a.active{color:var(--gold); border-color:var(--gold
 @media (max-width:860px){
   /* Dicht = onzichtbaar en niet bereikbaar (visibility), zodat het paneel kan
      groeien uit de knop. transform-origin zet site.js precies op de knop. */
-  nav.links{display:flex; position:absolute; top:100%; left:0; right:0; background:var(--navy); flex-direction:column; align-items:flex-start; padding:10px 24px 24px; border-bottom:1px solid var(--line-dark); gap:6px; box-shadow:0 18px 30px rgba(16,24,39,.25);
+  nav.links{display:flex; position:absolute; top:100%; left:0; right:0; background:var(--navy-soft); flex-direction:column; align-items:flex-start; padding:10px 24px 24px; border-bottom:1px solid var(--line-dark); gap:6px;
     visibility:hidden; opacity:0; transform:scale(.18); transform-origin:calc(100% - 46px) -30px; pointer-events:none;
     transition:transform .32s cubic-bezier(.2,.9,.3,1.1), opacity .2s ease, visibility 0s linear .32s;}
   nav.links.open{visibility:visible; opacity:1; transform:none; pointer-events:auto; transition-delay:0s;}
@@ -145,7 +158,8 @@ section{padding:64px 0;}
 .reveal.pending{opacity:0; transform:translateY(14px);}
 .reveal.pending.in{opacity:1; transform:none;}
 
-/* Kaarten */
+/* Kaarten. Vlakken binnen een kaart (thema, arrangement, examen, contactoptie) krijgen
+   radius 0: buitenste radius 6 px min minstens 22 px padding, met 0 als minimum. */
 .card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:24px;}
 .card{background:var(--white); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:6px; padding:32px 28px;}
 .card h3, .card .card-title{font-size:1.3rem; color:var(--navy); margin-bottom:12px; text-transform:none; letter-spacing:normal;}
@@ -202,7 +216,7 @@ section{padding:64px 0;}
 .contact-wrap{background:var(--white); border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:6px; padding:44px 40px; max-width:680px; margin:0 auto;}
 @media (max-width:560px){.contact-wrap{padding:30px 22px;}}
 .contact-options{display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px;}
-.contact-option{display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; text-decoration:none; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:24px 14px; transition:border-color .2s ease, transform .2s ease, background-color .2s ease;}
+.contact-option{display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; text-decoration:none; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:0; padding:24px 14px; transition:border-color .2s ease, transform .2s ease, background-color .2s ease;}
 .contact-option:hover{border-color:var(--gold); background:var(--white); transform:translateY(-2px);}
 .contact-option .label{font-family:var(--font-sans); font-weight:500; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-ink);}
 .contact-option .value{font-size:1.15rem; overflow-wrap:anywhere;}
@@ -258,7 +272,7 @@ footer .foot-legal{margin:0 0 10px; color:var(--cream-soft);}
 
 /* Proeverijen: thema's */
 .theme-grid{list-style:none; padding:0; margin:18px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
-.theme{background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:20px 20px 16px;}
+.theme{background:var(--paper); border:1px solid var(--line); border-radius:0; padding:20px 20px 16px;}
 .theme-num{font-family:var(--font-sans); font-weight:600; font-size:.75rem; letter-spacing:.14em; color:var(--gold-ink);}
 .theme h3{font-size:1.08rem; margin:4px 0 8px; color:var(--navy);}
 .theme p{font-size:1.02rem; line-height:1.5; margin:0 0 10px;}
@@ -268,7 +282,7 @@ footer .foot-legal{margin:0 0 10px; color:var(--cream-soft);}
 
 /* Proeverijen: arrangementen */
 .arr-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:18px 0 14px;}
-.arr{background:var(--navy); color:var(--cream); border-radius:6px; padding:22px 22px 18px; text-align:center;}
+.arr{background:var(--navy); color:var(--cream); border-radius:0; padding:22px 22px 18px; text-align:center;}
 .card .arr h3{color:var(--cream); font-size:1.15rem; margin:0 0 4px;}
 .card .arr p{margin:0;}
 .arr .arr-meta{color:var(--cream-soft); font-size:1rem;}
@@ -279,7 +293,7 @@ footer .foot-legal{margin:0 0 10px; color:var(--cream-soft);}
 
 /* Opleidingen: examens */
 .exam-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:18px 0 20px;}
-.exam{background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:18px 18px 8px;}
+.exam{background:var(--paper); border:1px solid var(--line); border-radius:0; padding:18px 18px 8px;}
 .exam h3{font-size:1.05rem; color:var(--navy); margin:0 0 10px; padding-bottom:10px; border-bottom:1px solid var(--line);}
 .exam h3 span{display:block; font-family:var(--font-serif); font-style:italic; font-weight:400; font-size:1.02rem; color:var(--ink-soft);}
 .exam dl{margin:0;}
@@ -326,7 +340,7 @@ footer .foot-legal{margin:0 0 10px; color:var(--cream-soft);}
 .group-switch.is-small .gs-track{background:var(--gold-ink);}
 .gs-knob{position:absolute; top:9px; left:4px; width:26px; height:26px; transition:transform .34s cubic-bezier(.4,0,.2,1);}
 .group-switch.is-small .gs-knob{transform:translateX(34px);}
-.gs-dot{display:block; width:100%; height:100%; border-radius:50%; background:var(--white); box-shadow:0 1px 3px rgba(16,24,39,.35);}
+.gs-dot{display:block; width:100%; height:100%; border-radius:50%; background:var(--white);}
 .gs-dot.is-squish{animation:gs-squish .42s ease-out;}
 @keyframes gs-squish{0%{transform:scale(1,1);} 35%{transform:scale(1.55,.82);} 70%{transform:scale(.92,1.06);} 100%{transform:scale(1,1);}}
 #arrangement.has-switch .arr-small{display:none;}
@@ -339,7 +353,7 @@ footer .foot-legal{margin:0 0 10px; color:var(--cream-soft);}
 .theme.is-pickable{position:relative; transition:background-color .25s ease, border-color .25s ease;}
 .theme.is-pickable:hover{border-color:var(--gold);}
 .theme-pick{margin:0; padding:0; border:0; background:none; font:inherit; color:inherit; letter-spacing:inherit; text-transform:inherit; text-align:left; cursor:pointer;}
-.theme-pick::after{content:""; position:absolute; inset:0; border-radius:6px;}
+.theme-pick::after{content:""; position:absolute; inset:0;}
 .theme-pick:focus-visible{outline:none;}
 .theme-pick:focus-visible::after{outline:3px solid var(--gold-ink); outline-offset:3px;}
 .theme.is-picked{background:var(--navy); border-color:var(--navy);}

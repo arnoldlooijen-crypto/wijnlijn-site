@@ -8,6 +8,7 @@ De teksten staan in `content.json`. Bij elke push bouwt Netlify de site met `bui
 - `src/pages/`: de zes pagina's als sjabloon (`{{naam}}` = plek waar tekst uit `content.json` komt)
 - `src/partials/`: kop (`head`), menu (`header`) en footer, één keer voor alle pagina's. Menunamen staan in `build.mjs` (`NAV`), dus overal hetzelfde.
 - `build.mjs`: het bouwscript (alleen Node nodig, geen extra pakketten). Lokaal testen: `node build.mjs`, daarna `dist/` openen.
+- Voor zoekmachines maakt `build.mjs` ook: JSON-LD (opleidingen met data en prijzen, proeverijen met prijzen), canonical-links, `sitemap.xml` en `llms.txt`. Verlopen aanbod (`until`) valt bij elke publicatie uit de HTML.
 - `styles.css`: alle opmaak
 - `site.js`: mobiel menu, zachte fade-in en het automatisch verbergen van verlopen aanbod (`until` in `content.json`, bijv. de Winterbox). Daarnaast de micro-interacties: opleidingenkiezer (tabs), groepsschakelaar bij de arrangementen, kiesbare thema's met wijnglas en magnetische knoppen. Die bouwen voort op HTML die `build.mjs` al uitschrijft (soms in een `<template>`); zonder JavaScript blijft de pagina zoals hij was.
 - `invulformulier.html`: los formulier om `content.json` te bewerken (werkt nog met de oude indeling, zie to-do)

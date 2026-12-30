@@ -48,6 +48,42 @@ function mailto(subject, bodyLines) {
 }
 const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
+// ---------- gegevens voor zoekmachines (JSON-LD) ----------
+// Alles komt uit content.json; alleen het adres van de leslocatie staat hier.
+const LESLOCATIE = {
+  '@type': 'Place',
+  name: meta.businessName,
+  address: { '@type': 'PostalAddress', streetAddress: 'Nederwoudseweg 31', addressLocality: 'Barneveld', addressCountry: 'NL' },
+};
+const plain = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+const ldScript = (obj) => `  <script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>\n`;
+const provider = { '@type': 'Organization', name: meta.businessName, url: SITE_URL + '/' };
+
+// "€32,50" of "€115 per persoon" -> "32.50" / "115"
+function priceOf(s) {
+  const m = String(s ?? '').match(/€\s*(\d+)(?:,(\d{2}))?/);
+  return m ? m[1] + (m[2] ? '.' + m[2] : '') : null;
+}
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+// "2 & 16 februari, 2, 16 & 30 maart 2027" -> ['2027-02-02', ...]. Bij een onbekende vorm: [].
+function datesOf(s) {
+  const year = (String(s ?? '').match(/\b20\d{2}\b/g) || []);
+  if (year.length !== 1) return [];
+  const out = [];
+  let days = [];
+  for (const t of String(s).replace(year[0], '').toLowerCase().match(/\d+|[a-z]+/g) || []) {
+    if (/^\d+$/.test(t)) { days.push(t); continue; }
+    const mi = MAANDEN.indexOf(t);
+    if (mi < 0 || !days.length) return [];
+    days.forEach((d) => out.push(`${year[0]}-${String(mi + 1).padStart(2, '0')}-${d.padStart(2, '0')}`));
+    days = [];
+  }
+  return days.length ? [] : out;
+}
+// Vandaag in Nederland; aanbod met `until` op of voor vandaag is verlopen (zelfde regel als site.js).
+const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+const nietVerlopen = (it) => !it.until || vandaag < it.until;
+
 const businessLine = [meta.businessName, meta.place, meta.kvk ? 'KvK ' + meta.kvk : '']
   .filter(Boolean).map(esc).join(' <span aria-hidden="true">·</span> ');
 
@@ -76,8 +112,9 @@ function renderHome() {
 
   let actueel = '';
   const a = h.actueel;
-  if (a && (a.items || []).length) {
-    const items = a.items.map((it) => {
+  const actueelItems = ((a && a.items) || []).filter(nietVerlopen);
+  if (actueelItems.length) {
+    const items = actueelItems.map((it) => {
       const until = it.until ? ` data-until="${esc(it.until)}"` : '';
       const cta = it.cta && it.mailSubject ? `<a class="more" href="${mailto(it.mailSubject)}">${esc(it.cta)}</a>` : '';
       return `      <div class="actueel-item"${until}>
@@ -110,7 +147,7 @@ ${items}
   };
   return {
     seo: h.seo,
-    headExtra: `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n`,
+    headExtra: ldScript(ld),
     services,
     cta1: esc(h.cta1),
     cta2: esc(h.cta2),
@@ -220,8 +257,28 @@ ${d.cta ? `<p><a class="btn btn-fill" href="${mailto(d.cta.mailSubject, d.cta.ma
     parts.push(sectionHtml(s));
     if (i === 0) parts.push(themaHtml, arrHtml, werkHtml);
   });
+  const ld = ar ? {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Wijnproeverij bij jou thuis of op locatie',
+    serviceType: 'Wijnproeverij',
+    description: plain(d.seo && d.seo.description),
+    url: SITE_URL + '/proeverijen.html',
+    provider,
+    areaServed: 'Barneveld en omgeving',
+    offers: ar.options.flatMap((o) => [[o.price, ar.priceLabel], [o.priceSmallGroup, `p.p. bij ${ar.smallGroupLabel}`]]
+      .filter(([pr]) => priceOf(pr))
+      .map(([pr, label]) => ({
+        '@type': 'Offer',
+        name: `${o.name}: ${o.wines}, ${o.duration}`,
+        description: `${pr} ${label}, inclusief btw`,
+        price: priceOf(pr),
+        priceCurrency: 'EUR',
+      }))),
+  } : null;
   return {
     seo: d.seo,
+    headExtra: ld ? ldScript(ld) : '',
     eyebrow: esc(d.eyebrow),
     heading: esc(d.heading),
     intro: paras(d.intro),
@@ -311,8 +368,33 @@ ${su ? `        <a class="btn btn-fill" href="${signupHref(c)}">Schrijf je in vo
   </div>
 </template>` : '';
 
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': (d.courses || []).map((c) => {
+      const days = datesOf(c.dates);
+      return {
+        '@type': 'Course',
+        name: `${c.code} ${c.name}`,
+        description: plain(`${c.subtitle}${/[.!?]$/.test(c.subtitle) ? '' : '.'} ${c.audience || ''}`),
+        url: SITE_URL + '/training.html',
+        inLanguage: 'nl',
+        provider,
+        ...(priceOf(c.price) ? { offers: {
+          '@type': 'Offer', category: 'Paid', price: priceOf(c.price), priceCurrency: 'EUR',
+          description: plain(c.price) + (c.bookPrice ? `, exclusief lesboek van ${c.bookPrice}` : ''),
+        } } : {}),
+        ...(days.length ? { hasCourseInstance: {
+          '@type': 'CourseInstance', courseMode: 'Onsite',
+          startDate: days[0], endDate: days[days.length - 1],
+          description: `${c.duration}: ${c.dates}`,
+          location: LESLOCATIE,
+        } } : {}),
+      };
+    }),
+  };
   return {
     seo: d.seo,
+    headExtra: ldScript(ld),
     eyebrow: esc(d.eyebrow),
     heading: esc(d.heading),
     intro: paras(d.intro),
@@ -368,6 +450,7 @@ function renderContact() {
   };
 }
 
+const urlOf = (file) => `${SITE_URL}/${file === 'index.html' ? '' : file}`;
 const PAGES = [
   { file: 'index.html', render: renderHome },
   { file: 'proeverijen.html', render: renderProeverijen },
@@ -390,6 +473,7 @@ for (const p of PAGES) {
   const common = {
     title: attr(seo.title || meta.businessName),
     description: attr(seo.description || ''),
+    canonical: urlOf(p.file),
     headExtra: vars.headExtra || '',
     navLinks: navLinks(p.file),
     footLinks,
@@ -424,13 +508,39 @@ for (const f of COPY) {
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map((p) => `  <url><loc>${SITE_URL}/${p.file === 'index.html' ? '' : p.file}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${PAGES.map((p) => `  <url><loc>${urlOf(p.file)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *
 Disallow: /invulformulier.html
 
 Sitemap: ${SITE_URL}/sitemap.xml
+`);
+
+// llms.txt: korte samenvatting voor AI-assistenten, automatisch uit content.json
+const ar = data.proeverijen.arrangement;
+writeFileSync(join(OUT, 'llms.txt'), `# ${meta.businessName}
+
+> ${plain(data.home.seo.description)}
+
+## Proeverijen
+
+${ar.options.map((o) => `- ${o.name}: ${o.wines}, ${o.duration}. ${o.price} ${ar.priceLabel}, ${o.priceSmallGroup} p.p. bij ${ar.smallGroupLabel}.`).join('\n')}
+- ${plain(ar.note)}
+
+## Opleidingen
+
+${data.opleidingen.courses.map((c) => `- ${c.code} ${c.name}: ${c.duration}, ${c.dates}. ${plain(c.price)}${c.bookPrice ? `, exclusief lesboek van ${c.bookPrice}` : ''}.`).join('\n')}
+- Leslocatie: ${LESLOCATIE.address.streetAddress}, ${LESLOCATIE.address.addressLocality}
+
+## Pagina's
+
+${PAGES.map((p) => { const seo = p.render().seo || {}; return `- [${plain(seo.title)}](${urlOf(p.file)}): ${plain(seo.description)}`; }).join('\n')}
+
+## Contact
+
+- ${email}${phoneOk(phone) ? `\n- ${phone}` : ''}
+- ${meta.instagram}
 `);
 
 console.log(`Klaar: ${PAGES.length} pagina's in dist/`);

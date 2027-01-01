@@ -243,6 +243,12 @@ footer .foot-contact a:hover{color:var(--cream);}
 .card[id]{scroll-margin-top:90px;}
 
 /* Footer en contact: bedrijfsgegevens */
+footer .foot-nix18{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px 22px; max-width:640px; margin:0 auto 22px; padding:20px 0; border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark);}
+footer .foot-nix18 img{display:block; width:126px; height:auto;}
+footer .foot-nix18 p{flex:1 1 300px; max-width:440px; margin:0; line-height:1.6; text-align:left;}
+footer .foot-nix18 p a{color:var(--gold); text-decoration:underline; text-underline-offset:3px;}
+footer .foot-nix18 p a:hover{color:var(--cream);}
+@media (max-width:560px){footer .foot-nix18 p{text-align:center;}}
 footer .foot-legal{margin:0 0 10px; color:var(--cream-soft);}
 .contact-legal{text-align:center; margin:26px 0 0; font-family:var(--font-sans); font-size:.85rem; letter-spacing:.03em; color:var(--ink-soft);}
 
